@@ -272,6 +272,28 @@ footer .brand{display:block;margin-bottom:.6rem;font-size:.9rem}
 .nuit-karaoke{grid-column:1/-1;justify-self:center;width:calc(50% - .8rem)}@media(max-width:760px){.nuit-karaoke{width:100%}}
 @media(min-width:761px){.ev-double .ev-bloc .ev-nom{font-size:.54rem;line-height:1.12;letter-spacing:.02em}.ev-double .ev-bloc .ev-h{font-size:.56rem;line-height:1.15}.ev-double .ev-bloc{padding:.12rem .2rem}}
 .ev-alld{background:rgba(255,214,0,.16);border:1.5px solid #f5d000}.ev-alld .ev-nom,.ev-alld .ev-h{color:#ffe14d}.leg-alld{background:repeating-linear-gradient(45deg,#f5d000 0 4px,#e3241b 4px 7px)}
+
+/* vedette 31 décembre */
+.nye-vedette{position:relative;overflow:hidden;padding:2.6rem 1.2rem 2.4rem;text-align:center;color:#fff;
+  background:radial-gradient(circle at 15% 20%,rgba(255,210,63,.35),transparent 40%),radial-gradient(circle at 85% 80%,rgba(120,60,255,.45),transparent 45%),linear-gradient(135deg,#3a0a2c 0%,#b8236f 45%,#e8479a 70%,#5a1a8c 100%);
+  border-bottom:2px solid #ff9fd0}
+.nye-vedette::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(#ffd23f 1.5px,transparent 2px),radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#ff9fd0 1.5px,transparent 2px);
+  background-size:90px 90px,60px 60px,120px 120px;background-position:0 0,30px 20px,50px 70px;animation:nye-paillettes 12s linear infinite}
+@keyframes nye-paillettes{to{background-position:0 180px,30px 140px,50px 310px}}
+.nye-in{position:relative;z-index:1;max-width:760px;margin:0 auto}
+.nye-date{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.32em;text-transform:uppercase;background:#ffd23f;color:#3a0a2c;padding:.35rem .9rem;margin-bottom:1rem}
+.nye-titre{font-family:'Shrikhand',cursive;font-weight:400;text-transform:none;letter-spacing:.01em;font-size:clamp(2.1rem,7vw,3.6rem);line-height:1.1;text-shadow:0 3px 0 rgba(58,10,44,.6),0 0 28px rgba(255,159,208,.8)}
+.nye-dj{font-size:clamp(.95rem,2.6vw,1.2rem);font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin:.7rem 0 1.2rem}
+.nye-dj span{color:#ffd23f}
+.nye-infos{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;list-style:none;margin-bottom:1.4rem}
+.nye-infos li{border:1px solid rgba(255,255,255,.45);background:rgba(58,10,44,.35);padding:.45rem .9rem;font-size:.8rem;font-weight:600;letter-spacing:.06em}
+.nye-prix{font-size:.95rem;margin-bottom:1.3rem}
+.nye-prix strong{font-size:1.5rem;color:#ffd23f}
+.nye-prix small{display:block;font-size:.78rem;opacity:.85;margin-top:.2rem}
+.nye-btn{display:inline-block;background:#ffd23f;color:#3a0a2c;border:2px solid #ffd23f;font-weight:800;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:1rem 2.4rem;transition:transform .15s,box-shadow .2s}
+.nye-btn:hover,.nye-btn:focus-visible{transform:translateY(-3px);box-shadow:0 0 30px rgba(255,210,63,.75)}
+@media(prefers-reduced-motion:reduce){.nye-vedette::before{animation:none}}
 </style>
 </head>
 <body>
@@ -292,6 +314,22 @@ footer .brand{display:block;margin-bottom:.6rem;font-size:.9rem}
 </header>
 
 <main id="top">
+
+  <!-- VEDETTE 31 DÉCEMBRE -->
+  <section class="nye-vedette" id="jour-de-lan" aria-label="Party du jour de l'An au Jockey">
+    <div class="nye-in">
+      <span class="nye-date">Jeudi 31 décembre · 21h à 3h</span>
+      <h2 class="nye-titre">Party du jour de l'An</h2>
+      <p class="nye-dj">avec <span>DJ Danny Dépanneur</span></p>
+      <ul class="nye-infos">
+        <li>🥂 1 heure d'open bar</li>
+        <li>🎶 On danse jusqu'à 3h</li>
+        <li>🎟️ Entrée gratuite sans open bar</li>
+      </ul>
+      <p class="nye-prix" id="nye-prix">Billet avec open bar : <strong>dès 35&nbsp;$</strong><small>Le prix monte à l'approche du 31 — achète tôt!</small></p>
+      <a class="nye-btn" href="https://lepointdevente.com/billets/cxb261231001" target="_blank" rel="noopener">Acheter mes billets</a>
+    </div>
+  </section>
 
   <!-- HERO -->
   <div class="hero">
@@ -695,6 +733,16 @@ function glisserVers(el){
   const y=el.getBoundingClientRect().top+window.pageYOffset-decalage;
   window.scrollTo({top:y,behavior:'smooth'});
 }
+(function(){
+  const v=document.getElementById('jour-de-lan'); if(!v) return;
+  const now=new Date();
+  if(now>=new Date('2027-01-01T03:00:00-05:00')){v.remove();return;}
+  const paliers=[['2026-12-15',25,"jusqu'au 14 décembre"],['2026-12-22',35,"jusqu'au 21 décembre"],['2026-12-30',40,"jusqu'au 29 décembre"]];
+  let prix=45,note='Prix à la porte le soir même';
+  for(const [fin,p,txt] of paliers){ if(now<new Date(fin+'T00:00:00-05:00')){prix=p;note='Prix '+txt+', ensuite le prix monte!';break;} }
+  const el=document.getElementById('nye-prix');
+  if(el) el.innerHTML='Billet avec open bar : <strong>'+prix+'&nbsp;$</strong><small>'+note+'</small>';
+})();
 </script>
 </body>
 </html>
