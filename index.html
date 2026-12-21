@@ -142,7 +142,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(7,7,8,.94);backdrop-filt
 .btn-hero{display:inline-flex;align-items:center;justify-content:center;text-align:center;background:var(--jaune);color:var(--noir);border:1.5px solid var(--jaune);font-size:.82rem;font-weight:800;letter-spacing:.16em;line-height:1.5;padding:1.15rem 2.4rem;white-space:normal;width:100%;max-width:420px;box-shadow:0 0 22px rgba(240,169,63,.35),0 6px 18px rgba(0,0,0,.45);transition:transform .15s,box-shadow .2s,background .2s}
 .btn-ic{width:21px;height:21px;margin-right:.7rem;flex-shrink:0}
 .btn-hero:hover,.btn-hero:focus-visible{background:var(--jaune);color:var(--noir);transform:translateY(-3px);box-shadow:0 0 36px rgba(240,169,63,.65),0 10px 24px rgba(0,0,0,.5)}
-@media(min-width:640px){.hero .btns{flex-direction:row;justify-content:center;gap:1.2rem}.btn-hero{width:400px;max-width:45%;min-height:62px}}
+.btns-saut{display:none}
+@media(min-width:640px){.btns-saut{display:block;flex-basis:100%;height:0;margin-top:-1.2rem}.hero .btns{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:1.2rem}.btn-hero{width:400px;max-width:45%;min-height:62px}}
 .socials{display:flex;gap:1.3rem;justify-content:center;margin-top:1.8rem}
 .socials a{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;transition:transform .15s,filter .2s}
 .socials a:hover{transform:translateY(-2px);filter:brightness(1.15)}
@@ -428,6 +429,8 @@ footer .brand{display:block;margin-bottom:.6rem;font-size:.9rem}
     <div class="btns">
       <a class="btn btn-hero" href="#calendrier"><svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3" fill="currentColor" stroke="none"/><path d="M5 10a7 7 0 0014 0"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8.5" y1="21" x2="15.5" y2="21"/></svg>Accès aux événements/billets</a>
       <a class="btn btn-hero" href="mailto:barlejockey@gmail.com?subject=R%C3%A9servation%20pour%20une%20f%C3%AAte%20%2F%20%C3%A9v%C3%A9nement"><svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L5.5 20h13L12 4z"/><circle cx="12" cy="3.4" r="1.6" fill="currentColor" stroke="none"/><path d="M8.6 12.5c1.2 1 2.4 1 3.4 0s2.2-1 3.4 0"/><line x1="2.5" y1="14" x2="3.6" y2="15.1"/><line x1="21.5" y1="12" x2="20.4" y2="13.1"/><line x1="3.5" y1="7.5" x2="4.6" y2="8"/><line x1="20.5" y1="18.5" x2="19.4" y2="18"/></svg>Réserve pour ta fête/événement</a>
+      <span class="btns-saut" aria-hidden="true"></span>
+      <a class="btn btn-hero" href="mailto:barlejockey@gmail.com?subject=R%C3%A9servation%20pour%20un%20party%20de%20bureau"><svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2"/><line x1="3" y1="13" x2="21" y2="13"/><line x1="12" y1="12" x2="12" y2="14"/></svg>Réserve ton party de job</a>
     </div>
     <div class="socials">
       <a class="soc-ig" href="https://www.instagram.com/barlejockey/" target="_blank" rel="noopener" aria-label="Le Jockey sur Instagram">
