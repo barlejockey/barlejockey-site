@@ -674,7 +674,9 @@ document.querySelectorAll('.sous-btn').forEach(btn=>{
     document.querySelectorAll('.sous-btn').forEach(b=>b.classList.remove('active'));
     document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
     btn.classList.add('active');
-    document.getElementById(btn.dataset.page).classList.add('active');
+    const pg=document.getElementById(btn.dataset.page);
+    pg.classList.add('active');
+    glisserVers(pg.closest('.panneau')||pg);
   });
 });
 document.querySelectorAll('.carte').forEach(btn=>{
@@ -682,9 +684,17 @@ document.querySelectorAll('.carte').forEach(btn=>{
     document.querySelectorAll('.carte').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false');});
     document.querySelectorAll('.panneau').forEach(p=>p.classList.remove('active'));
     btn.classList.add('active');btn.setAttribute('aria-selected','true');
-    document.getElementById(btn.dataset.tab).classList.add('active');
+    const pan=document.getElementById(btn.dataset.tab);
+    pan.classList.add('active');
+    glisserVers(pan);
   });
 });
+function glisserVers(el){
+  const entete=document.querySelector('header');
+  const decalage=(entete?entete.offsetHeight:0)+12;
+  const y=el.getBoundingClientRect().top+window.pageYOffset-decalage;
+  window.scrollTo({top:y,behavior:'smooth'});
+}
 </script>
 </body>
 </html>
