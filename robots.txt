@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /index%20(1).html
+Disallow: /index%20(3).html
+Disallow: /bar-le-jockey%20(2).html
+Disallow: /bar-le-jockey%20(3).html
+
+Sitemap: https://barlejockey.ca/sitemap.xml
