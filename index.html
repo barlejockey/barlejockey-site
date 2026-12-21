@@ -827,7 +827,7 @@ function glisserVers(el){
   const now=new Date();
   if(now>=new Date('2027-01-01T03:00:00-05:00')){v.remove();return;}
   const paliers=[['2026-12-15',25,"jusqu'au 14 décembre"],['2026-12-22',35,"jusqu'au 21 décembre"],['2026-12-30',40,"jusqu'au 29 décembre"]];
-  let prix=45,note='Prix à la porte le soir même';
+  let prix=50,note='Prix à la porte le soir même';
   for(const [fin,p,txt] of paliers){ if(now<new Date(fin+'T00:00:00-05:00')){prix=p;note='Prix '+txt+', ensuite le prix monte!';break;} }
   const el=document.getElementById('nye-prix');
   if(el) el.innerHTML='Billet avec open bar : <strong>'+prix+'&nbsp;$</strong><small>'+note+'</small>';
